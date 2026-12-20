@@ -1,85 +1,158 @@
+/* Colours used across the page */
+:root {
+  --purple: #4f46e5;
+  --purple-dark: #3b32c4;
+  --purple-soft: #eef0ff;
+  --apricot: #fea35c;
+  --ink: #1d1b2f;
+  --muted: #5c5a73;
+  --line: #d9d8e8;
+  --error: #b42318;
+  --error-soft: #fff1ef;
+}
+
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
+  min-height: 100vh;
   font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
   font-size: 1.0625rem;
   line-height: 1.5;
-  color: #1f2328;
-  background: #f6f7f9;
+  color: var(--ink);
+  background: linear-gradient(180deg, #f3f1ff 0%, #faf9ff 45%, #ffffff 100%);
 }
 
-main {
-  max-width: 36rem;
+/* The title area at the top */
+.page-header {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  max-width: 64rem;
   margin: 0 auto;
-  padding: 2rem 1rem 3rem;
+  padding: 2.5rem 1.25rem 1rem;
+}
+
+.logo {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  color: #ffffff;
+  background: var(--purple);
+  border-radius: 14px;
+  box-shadow: 0 6px 16px rgba(79, 70, 229, 0.3);
 }
 
 h1 {
-  margin-top: 0;
+  margin: 0;
+  font-size: 2rem;
+  line-height: 1.2;
 }
 
-section {
-  margin-top: 1.5rem;
-  padding: 1.25rem 1.5rem;
+.intro {
+  margin: 0.4rem 0 0;
+  max-width: 40rem;
+  color: var(--muted);
+}
+
+/* The two calculators: side by side on wide screens, one under the other on phones */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+  gap: 1.5rem;
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 1rem 1.25rem 2rem;
+}
+
+.card {
+  padding: 1.5rem;
   background: #ffffff;
-  border: 1px solid #d0d7de;
-  border-radius: 8px;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--purple);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(29, 27, 47, 0.06);
 }
 
 h2 {
-  margin-top: 0;
+  margin: 0;
+  font-size: 1.3rem;
 }
 
 .hint {
-  margin-top: -0.5rem;
-  color: #57606a;
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* Two inputs on one line when there is room */
+.row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 0 1rem;
+  align-items: end;   /* boxes line up even when one label is longer */
+}
+
+.field {
+  margin-top: 1rem;
 }
 
 label {
   display: block;
-  margin-top: 1rem;
   font-weight: 600;
+  font-size: 0.95rem;
 }
 
 input {
   display: block;
   width: 100%;
-  max-width: 16rem;
-  box-sizing: border-box;
-  margin-top: 0.25rem;
-  padding: 0.5rem;
+  margin-top: 0.35rem;
+  padding: 0.6rem 0.75rem;
   font: inherit;
-  border: 1px solid #6e7781;
-  border-radius: 4px;
+  color: var(--ink);
+  background: #ffffff;
+  border: 1px solid #b9b7cf;
+  border-radius: 10px;
+}
+
+input:hover {
+  border-color: var(--purple);
 }
 
 .buttons {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.75rem;
   margin-top: 1.5rem;
 }
 
 button {
-  padding: 0.5rem 1.1rem;
+  padding: 0.65rem 1.3rem;
   font: inherit;
   font-weight: 600;
   color: #ffffff;
-  background: #1f5f99;
-  border: 2px solid #1f5f99;
-  border-radius: 4px;
+  background: var(--purple);
+  border: 2px solid var(--purple);
+  border-radius: 10px;
   cursor: pointer;
 }
 
 button:hover {
-  background: #174a78;
+  background: var(--purple-dark);
+  border-color: var(--purple-dark);
 }
 
 button.secondary {
-  color: #1f5f99;
+  color: var(--purple);
   background: #ffffff;
 }
 
 button.secondary:hover {
-  background: #eef4fa;
+  background: var(--purple-soft);
 }
 
 /* A clear outline for whichever control has keyboard focus.
@@ -87,12 +160,40 @@ button.secondary:hover {
    inside a date box has focus. */
 input:focus-within,
 button:focus-visible {
-  outline: 3px solid #1f2328;
+  outline: 3px solid var(--ink);
   outline-offset: 2px;
 }
 
+/* The answer box: empty until there is an answer */
 .answer {
-  min-height: 1.5em;
   margin: 1.25rem 0 0;
   font-weight: 600;
+}
+
+.answer[data-state="ok"] {
+  padding: 0.85rem 1rem;
+  font-size: 1.2rem;
+  background: var(--purple-soft);
+  border-left: 5px solid var(--apricot);
+  border-radius: 10px;
+}
+
+.answer[data-state="error"] {
+  padding: 0.85rem 1rem;
+  color: var(--error);
+  background: var(--error-soft);
+  border-left: 5px solid var(--error);
+  border-radius: 10px;
+}
+
+.answer[data-state="busy"] {
+  color: var(--muted);
+}
+
+.page-footer {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 0 1.25rem 2.5rem;
+  color: var(--muted);
+  font-size: 0.9rem;
 }

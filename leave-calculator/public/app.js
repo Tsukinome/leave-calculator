@@ -36,12 +36,18 @@ async function askBackend(path, values) {
   }
 }
 
+// Shows text in an answer box. state is "ok", "error" or "busy", and the page's style colours it.
+function show(box, text, state) {
+  box.textContent = text;
+  box.dataset.state = state;
+}
+
 // Setting defaultValue means Reset also puts today's date back
 checkDate.defaultValue = todayText();
 
 balanceForm.addEventListener("submit", async (event) => {
   event.preventDefault();
-  balanceAnswer.textContent = "Checking…";
+  show(balanceAnswer, "Checking…", "busy");
   const answer = await askBackend("/api/balance", {
     start_date: document.getElementById("start-date").value,
     check_date: checkDate.value,
@@ -49,26 +55,26 @@ balanceForm.addEventListener("submit", async (event) => {
     taken: document.getElementById("taken").value,
   });
   if (answer.message) {
-    balanceAnswer.textContent = answer.message;
+    show(balanceAnswer, answer.message, "error");
   } else {
-    balanceAnswer.textContent = `Leave balance: ${daysText(answer.balance)}`;
+    show(balanceAnswer, `Leave balance: ${daysText(answer.balance)}`, "ok");
   }
 });
 
 balanceForm.addEventListener("reset", () => {
-  balanceAnswer.textContent = "";
+  show(balanceAnswer, "", "");
 });
 
 workingDaysForm.addEventListener("submit", async (event) => {
   event.preventDefault();
-  workingDaysAnswer.textContent = "Counting…";
+  show(workingDaysAnswer, "Counting…", "busy");
   const answer = await askBackend("/api/working-days", {
     first_day: document.getElementById("first-day").value,
     last_day: document.getElementById("last-day").value,
   });
   if (answer.message) {
-    workingDaysAnswer.textContent = answer.message;
+    show(workingDaysAnswer, answer.message, "error");
   } else {
-    workingDaysAnswer.textContent = `Working days: ${answer.working_days}`;
+    show(workingDaysAnswer, `Working days: ${answer.working_days}`, "ok");
   }
 });

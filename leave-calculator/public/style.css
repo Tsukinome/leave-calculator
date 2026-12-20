@@ -1,0 +1,98 @@
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: #1f2328;
+  background: #f6f7f9;
+}
+
+main {
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: 2rem 1rem 3rem;
+}
+
+h1 {
+  margin-top: 0;
+}
+
+section {
+  margin-top: 1.5rem;
+  padding: 1.25rem 1.5rem;
+  background: #ffffff;
+  border: 1px solid #d0d7de;
+  border-radius: 8px;
+}
+
+h2 {
+  margin-top: 0;
+}
+
+.hint {
+  margin-top: -0.5rem;
+  color: #57606a;
+}
+
+label {
+  display: block;
+  margin-top: 1rem;
+  font-weight: 600;
+}
+
+input {
+  display: block;
+  width: 100%;
+  max-width: 16rem;
+  box-sizing: border-box;
+  margin-top: 0.25rem;
+  padding: 0.5rem;
+  font: inherit;
+  border: 1px solid #6e7781;
+  border-radius: 4px;
+}
+
+.buttons {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+button {
+  padding: 0.5rem 1.1rem;
+  font: inherit;
+  font-weight: 600;
+  color: #ffffff;
+  background: #1f5f99;
+  border: 2px solid #1f5f99;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #174a78;
+}
+
+button.secondary {
+  color: #1f5f99;
+  background: #ffffff;
+}
+
+button.secondary:hover {
+  background: #eef4fa;
+}
+
+/* A clear outline for whichever control has keyboard focus.
+   Inputs use :focus-within so the outline also shows when the calendar button
+   inside a date box has focus. */
+input:focus-within,
+button:focus-visible {
+  outline: 3px solid #1f2328;
+  outline-offset: 2px;
+}
+
+.answer {
+  min-height: 1.5em;
+  margin: 1.25rem 0 0;
+  font-weight: 600;
+}

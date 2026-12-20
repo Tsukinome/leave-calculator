@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leave calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Leave calculator</h1>
+    <p>Check your annual leave balance and count the working days in a stretch of leave.
+      This page doesn't book leave: book it in the HR system.</p>
+
+    <section aria-labelledby="balance-heading">
+      <h2 id="balance-heading">Leave balance</h2>
+      <form id="balance-form">
+        <label for="start-date">Start date</label>
+        <input type="date" id="start-date" name="start_date" required>
+
+        <label for="check-date">Date to check</label>
+        <input type="date" id="check-date" name="check_date" required>
+
+        <label for="carried-over">Days carried over from last year</label>
+        <input type="number" id="carried-over" name="carried_over" value="0" min="0" step="any" required>
+
+        <label for="taken">Days taken this year</label>
+        <input type="number" id="taken" name="taken" value="0" min="0" step="any" required>
+
+        <div class="buttons">
+          <button type="submit">Check balance</button>
+          <button type="reset" class="secondary">Reset</button>
+        </div>
+      </form>
+      <p id="balance-answer" class="answer" role="status" aria-live="polite"></p>
+    </section>
+
+    <section aria-labelledby="working-days-heading">
+      <h2 id="working-days-heading">Working days</h2>
+      <p class="hint">Counts Monday to Friday, leaving out bank holidays in England and Wales.</p>
+      <form id="working-days-form">
+        <label for="first-day">First day of leave</label>
+        <input type="date" id="first-day" name="first_day" required>
+
+        <label for="last-day">Last day of leave</label>
+        <input type="date" id="last-day" name="last_day" required>
+
+        <div class="buttons">
+          <button type="submit">Count working days</button>
+        </div>
+      </form>
+      <p id="working-days-answer" class="answer" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -6,7 +6,7 @@ The leave calculator is for employees who want to know how much annual leave the
 
 ## How to open it
 
-Open [live link] in your web browser. There's nothing to install and no sign-in.
+Open https://leave-calculator-zeta.vercel.app in your web browser. There's nothing to install and no sign-in.
 
 ## How to use it
 
